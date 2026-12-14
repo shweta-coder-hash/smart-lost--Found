@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Claim History</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 18px;
+        }
+        .history-card {
+            background: #f8fbff;
+            border: 1px solid #d6e6ff;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .history-top {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        .history-top img {
+            width: 85px;
+            height: 85px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .history-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #b45309;
+            margin-bottom: 4px;
+        }
+        .claim-details-box {
+            background: #ffffff;
+            border: 1px solid #e2ecfc;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            color: #1e3a6d;
+            line-height: 1.6;
+        }
+        .claim-details-box strong {
+            color: #09265b;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <span>Find<span class="blue-text">It</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="items.html?type=lost"><i class="fa-regular fa-face-frown"></i> Lost Items</a>
+            <a href="items.html?type=found"><i class="fa-solid fa-circle-check"></i> Found Items</a>
+            <a href="history.html" class="active"><i class="fa-solid fa-clock-rotate-left"></i> Claim History</a>
+            <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+    </header>
+
+    <section class="recent-section" style="margin-top: 25px; margin-bottom: 45px;">
+        <div class="section-heading">
+            <h2>
+                <i class="fa-solid fa-clock-rotate-left"></i> Claimed Items History
+            </h2>
+            <a href="items.html">
+                <i class="fa-solid fa-arrow-left"></i> Back to Active Items
+            </a>
+        </div>
+
+        <div class="history-grid" id="historyGrid"></div>
+        <p id="noHistory" class="no-results">No items have been claimed yet.</p>
+    </section>
+
+    <script>
+        const FALLBACK_IMG = "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&w=400&q=80";
+
+        async function loadClaimHistory() {
+            const grid = document.getElementById("historyGrid");
+            const emptyMsg = document.getElementById("noHistory");
+
+            try {
+                const res = await fetch("/api/claims");
+                const data = await res.json();
+
+                if (!data.success || data.claims.length === 0) {
+                    grid.innerHTML = "";
+                    emptyMsg.style.display = "block";
+                    return;
+                }
+
+                emptyMsg.style.display = "none";
+                grid.innerHTML = data.claims.map(c => {
+                    const imgSrc = c.image_url || FALLBACK_IMG;
+                    const claimedDate = c.created_at ? new Date(c.created_at).toLocaleString() : "";
+                    return `
+                        <div class="history-card">
+                            <div class="history-top">
+                                <img src="${imgSrc}" alt="${c.item_name}" onerror="this.src='${FALLBACK_IMG}'">
+                                <div>
+                                    <span class="history-badge"><i class="fa-solid fa-check-circle"></i> Claimed (${c.item_type.toUpperCase()})</span>
+                                    <h3 style="font-size:17px; margin:2px 0;">${c.item_name}</h3>
+                                    <p style="font-size:12px; color:#476494;">
+                                        <i class="fa-solid fa-location-dot"></i> ${c.location} • ${c.category}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="claim-details-box">
+                                <p><strong>Claimed By:</strong> ${c.claimer_name}</p>
+                                <p><strong>Email:</strong> ${c.claimer_email}</p>
+                                ${c.claimer_phone ? `<p><strong>Phone:</strong> ${c.claimer_phone}</p>` : ""}
+                                <p><strong>Proof / Note:</strong> ${c.message}</p>
+                                <p style="font-size:11px; color:#687b99; margin-top:6px;">
+                                    <i class="fa-regular fa-clock"></i> Claimed on: ${claimedDate}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            } catch (err) {
+                emptyMsg.textContent = "Unable to load claim history. Check Flask server.";
+                emptyMsg.style.display = "block";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadClaimHistory);
+    </script>
+</body>
+</html>

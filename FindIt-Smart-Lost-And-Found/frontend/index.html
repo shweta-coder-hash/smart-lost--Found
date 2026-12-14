@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt - Lost & Found Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <span>Find<span class="blue-text">It</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html" class="active">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="pages/items.html?type=lost">
+                <i class="fa-regular fa-face-frown"></i> Lost Items
+            </a>
+            <a href="pages/items.html?type=found">
+                <i class="fa-solid fa-circle-check"></i> Found Items
+            </a>
+            <a href="pages/history.html">
+                <i class="fa-solid fa-clock-rotate-left"></i> Claim History
+            </a>
+            <a href="pages/dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        </nav>
+
+        <a href="pages/login.html" class="login-btn" id="authNavBtn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Login
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">
+                <i class="fa-solid fa-heart"></i>
+                Lost & Found Portal
+            </span>
+
+            <h1>
+                Lost Something?
+                <br>
+                <span>Find It Here!</span>
+            </h1>
+
+            <p class="hero-description">
+                Report, Search and Reconnect.
+                <br>
+                Together, we can bring lost things back home!
+            </p>
+
+            <div class="hero-buttons">
+                <a href="pages/report-lost.html" class="btn-primary">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Report Lost Item
+                </a>
+
+                <a href="pages/report-found.html" class="btn-outline">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Report Found Item
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-circle"></div>
+            <img
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=85"
+                alt="Cat mascot"
+            >
+            <div class="floating-card">
+                <i class="fa-solid fa-paw"></i>
+                <span>Let's Find Together!</span>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <form class="search-box" id="searchForm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for lost items... (e.g. wallet, phone, bag)"
+            >
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+        </form>
+    </section>
+
+    <!-- RECENT ITEMS -->
+    <section class="recent-section">
+        <div class="section-heading">
+            <h2>
+                <i class="fa-regular fa-clock"></i>
+                Recently Reported Items
+            </h2>
+
+            <a href="pages/items.html">
+                View All <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="items-grid" id="itemsGrid"></div>
+
+        <p id="noResults" class="no-results">
+            No matching items found.
+        </p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="about">
+        <div class="heading-line">
+            <span></span>
+            <h2>How It Works</h2>
+            <span></span>
+        </div>
+
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div>
+                    <h3>1. Report</h3>
+                    <p>Add details about the<br>lost or found item.</p>
+                </div>
+            </div>
+
+            <i class="fa-solid fa-arrow-right step-arrow"></i>
+
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div>
+                    <h3>2. Search</h3>
+                    <p>Find matching items<br>in your area.</p>
+                </div>
+            </div>
+
+            <i class="fa-solid fa-arrow-right step-arrow"></i>
+
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div>
+                    <h3>3. Reconnect</h3>
+                    <p>Get in touch and<br>bring it back home!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>FindIt</span>
+                </div>
+                <p>Find it. Feel connected.</p>
+            </div>
+
+            <div class="footer-contact">
+                <p><i class="fa-regular fa-envelope"></i> shweetak878@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +91 9654556312</p>
+                <p><i class="fa-solid fa-location-dot"></i> India</p>
+            </div>
+
+            <div class="social-links">
+                <span>Follow Us:</span>
+                <a href="https://github.com/shweta-coder-hash" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com/uniqueone003" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 FindIt. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/claim-modal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

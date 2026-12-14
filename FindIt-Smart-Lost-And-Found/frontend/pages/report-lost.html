@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt | Report Lost Item</title>
+  <link rel="stylesheet" href="../css/report.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="../index.html"><span class="pin"></span>FindIt</a>
+    <nav>
+      <a href="../index.html">⌂ &nbsp;Home</a>
+      <a href="items.html">⌕ &nbsp;Browse Items</a>
+      <a class="active" href="report-lost.html">✎ &nbsp;Report Lost</a>
+      <a href="report-found.html">✓ &nbsp;Report Found</a>
+    </nav>
+    <a class="logout" href="login.html">Account ↪</a>
+  </header>
+
+  <main class="page">
+    <aside class="intro">
+      <h1>Report Your<br><span>Lost Item</span></h1>
+      <div class="curve"></div>
+      <p>Help us reunite you with your belongings. Fill in the details below to report a lost item.</p>
+      <div class="illustration" aria-hidden="true">
+        <div class="folder"></div><div class="magnifier"></div>
+      </div>
+      <div class="security"><span>✓</span><p>Your information is safe<br>and secure with us.</p></div>
+    </aside>
+
+    <section class="form-card">
+      <div class="form-title">
+        <div class="edit-icon">✎</div>
+        <div><h2>Report Lost Item</h2><p>Provide the details about your lost item</p></div>
+      </div>
+
+      <form id="reportForm" data-item-type="lost" class="form-grid" enctype="multipart/form-data">
+        <div class="field">
+          <label for="itemName">Item Name <b>*</b></label>
+          <input id="itemName" name="itemName" type="text" placeholder="e.g. Mobile, Wallet, Bag" required>
+        </div>
+        <div class="field">
+          <label for="category">Category <b>*</b></label>
+          <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option>Electronics</option><option>Wallet / Purse</option>
+            <option>Bag</option><option>Keys</option><option>Documents</option>
+            <option>Jewellery</option><option>Clothing</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemPhoto">Upload Item Photo <b>*</b></label>
+          <label class="upload-box" for="itemPhoto">
+            <span class="upload-icon">⇧</span>
+            <strong>Drag &amp; drop your image here</strong>
+            <small>or click to browse (JPG, PNG - Max 5MB)</small>
+            <img id="photoPreview" alt="Selected item preview">
+            <input id="itemPhoto" name="itemPhoto" type="file" accept="image/png,image/jpeg,image/webp" required>
+          </label>
+        </div>
+        <div class="field">
+          <label for="colour">Item Colour</label>
+          <input id="colour" name="colour" type="text" placeholder="e.g. Black, Blue">
+        </div>
+        <div class="field">
+          <label for="lostDate">Lost Date <b>*</b></label>
+          <input id="lostDate" name="lostDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="location">Lost Location <b>*</b></label>
+          <input id="location" name="location" type="text" placeholder="e.g. Raj Nagar, Ghaziabad" required>
+        </div>
+        <div class="field full">
+          <label for="description">Additional Description</label>
+          <textarea id="description" name="description" placeholder="Any extra details (optional)..."></textarea>
+        </div>
+        <button class="submit-btn" type="submit">➤ &nbsp; Submit Lost Report</button>
+      </form>
+      <p id="formMessage" class="message" aria-live="polite">Fields marked * are required.</p>
+    </section>
+  </main>
+
+  <script src="../js/report.js"></script>
+</body>
+</html>

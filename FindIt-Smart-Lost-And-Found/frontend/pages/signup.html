@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Sign Up</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-box">
+        <h1>Create Account</h1>
+        <p class="subtitle">Join FindIt to report and recover lost belongings.</p>
+
+        <form id="signupForm">
+            <div class="input-group">
+                <label for="fullName">Full Name</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="phone" placeholder="e.g. +91 9876543210">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Create a password" required>
+                    <i class="fa-regular fa-eye" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="signin-btn">Create Account</button>
+            <p id="authMessage" style="margin-top:12px;text-align:center;font-size:13px;color:#2563eb;"></p>
+        </form>
+
+        <p class="signup">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </p>
+
+        <a href="../index.html" class="home-link">← Back to Home</a>
+    </div>
+</div>
+
+<script src="../js/auth.js"></script>
+</body>
+</html>

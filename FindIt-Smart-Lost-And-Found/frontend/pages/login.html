@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-box">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to continue to your FindIt account.</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <i class="fa-regular fa-eye" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="signin-btn">Sign In</button>
+            <p id="authMessage" style="margin-top:12px;text-align:center;font-size:13px;color:#2563eb;"></p>
+        </form>
+
+        <div class="or">OR CONTINUE WITH</div>
+
+        <button type="button" class="github-btn">
+            <i class="fa-brands fa-github"></i>
+            Sign in with GitHub
+        </button>
+
+        <p class="signup">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+        <a href="../index.html" class="home-link">← Back to Home</a>
+    </div>
+</div>
+
+<script src="../js/auth.js"></script>
+</body>
+</html>

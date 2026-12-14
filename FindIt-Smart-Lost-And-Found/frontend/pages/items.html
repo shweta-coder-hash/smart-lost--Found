@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Browse Lost & Found Items</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <span>Find<span class="blue-text">It</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="items.html?type=lost"><i class="fa-regular fa-face-frown"></i> Lost Items</a>
+            <a href="items.html?type=found"><i class="fa-solid fa-circle-check"></i> Found Items</a>
+            <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> Claim History</a>
+            <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+
+        <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+    </header>
+
+    <section class="recent-section" style="margin-top: 25px; margin-bottom: 45px;">
+        <div class="section-heading" style="flex-wrap: wrap; gap: 12px;">
+            <h2 id="pageHeading">
+                <i class="fa-solid fa-list"></i> Active Reported Items
+            </h2>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="filterSearch" placeholder="Search item or location..." style="padding:9px 14px; border:1px solid #d2e3ff; border-radius:20px; outline:none;">
+                <select id="filterType" style="padding:9px 14px; border:1px solid #d2e3ff; border-radius:20px; outline:none;">
+                    <option value="">All (Lost & Found)</option>
+                    <option value="lost">Lost Only</option>
+                    <option value="found">Found Only</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="items-grid" id="allItemsGrid"></div>
+        <p id="noResults" class="no-results">No active items found matching your filter.</p>
+    </section>
+
+    <script src="../js/claim-modal.js"></script>
+    <script src="../js/items.js"></script>
+</body>
+</html>
